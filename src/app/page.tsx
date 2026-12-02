@@ -61,7 +61,7 @@ const faqStructuredData = {
       name: "Where does Ajay Thorat work?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Since May 2026, Ajay Thorat has worked as a Junior Full Stack Developer at ICT Mumbai Research Foundation (Mumbai Biocluster) in Mumbai, where he is the sole developer of three production platforms: IndiaPharmaHub, Yantra, and an internal HRMS.",
+        text: "Since May 2026, Ajay Thorat has worked as a Junior Full Stack Developer at ICT Mumbai Research Foundation (Mumbai Biocluster) in Mumbai, where he is the sole developer of IndiaPharmaHub, Yantra, and an internal HRMS, and a core contributor to Mumbai Biocluster's Event Management System (EMS).",
       },
     },
     {

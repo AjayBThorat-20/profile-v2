@@ -23,8 +23,8 @@ export function getYearsOfExperience(): number {
 
 // Production platforms shipped at companies, for the hero stat - counted from
 // the data rather than typed in. Each "project N: ..." section of a role is
-// one platform (IndiaPharmaHub, Yantra, the internal HRMS at Biocluster; FNS,
-// ExcelFlow, RealSync at Renewalytics); a role with no per-project sections
+// one platform (IndiaPharmaHub, Yantra, Internal HRMS, and EMS at Biocluster;
+// FNS, ExcelFlow, RealSync at Renewalytics); a role with no per-project sections
 // shipped one (the ShypBUDDY platform). DevCompass is an open-source tool, not
 // a company project, so it is not included.
 export function getProductionPlatformsCount(): number {

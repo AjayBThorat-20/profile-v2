@@ -13,6 +13,6 @@ export default function Image() {
     title: "Ajay Thorat",
     titleSize: 104,
     subtitle: "Building production web apps with Next.js, TypeScript and PostgreSQL.",
-    footnote: "IndiaPharmaHub · Yantra · DevCompass",
+    footnote: "IndiaPharmaHub · Yantra · EMS · DevCompass",
   });
 }

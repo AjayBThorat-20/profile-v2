@@ -37,17 +37,17 @@ const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
 
 // One description for search results and link previews. It names Mumbai and
-// the projects (IndiaPharmaHub, Yantra, Mumbai Biocluster, DevCompass) on
+// the projects (IndiaPharmaHub, Yantra, HRMS, EMS, Mumbai Biocluster, DevCompass) on
 // purpose: "Ajay Thorat" is shared by many unrelated profiles, and these are
 // the terms that tell search engines this page is this person.
 const siteDescription =
-  "Ajay Thorat is a full-stack developer in Mumbai, sole developer of IndiaPharmaHub and Yantra at Mumbai Biocluster, and maintainer of DevCompass.";
+  "Ajay Thorat is a full-stack developer in Mumbai building IndiaPharmaHub, Yantra, HRMS, and EMS at Mumbai Biocluster, and maintaining DevCompass.";
 const siteTitle = "Ajay Thorat | Full Stack Developer in Mumbai";
 
 export const metadata: Metadata = {
   title: siteTitle,
   description: siteDescription,
-  keywords: ["Ajay Thorat", "Ajay Bhimrao Thorat", "Full Stack Developer", "Full Stack Developer Mumbai", "Next.js Developer", "TypeScript", "React", "Node.js", "PostgreSQL", "Prisma", "Redis", "Mumbai Biocluster", "ICT Mumbai", "IndiaPharmaHub", "Yantra", "DevCompass", "npm CLI"],
+  keywords: ["Ajay Thorat", "Ajay Bhimrao Thorat", "Full Stack Developer", "Full Stack Developer Mumbai", "Next.js Developer", "TypeScript", "React", "Node.js", "PostgreSQL", "Prisma", "Redis", "Mumbai Biocluster", "ICT Mumbai", "IndiaPharmaHub", "Yantra", "HRMS", "Event Management System", "DevCompass", "npm CLI"],
   authors: [{ name: "Ajay Thorat", url: siteUrl }],
   creator: "Ajay Thorat",
   publisher: "Ajay Thorat",
@@ -125,7 +125,7 @@ export default function RootLayout({
     "knowsAbout": [
       "Next.js", "React", "Full Stack Development", "JavaScript", "TypeScript",
       "Node.js", "MongoDB", "PostgreSQL", "MySQL", "Prisma ORM", "Tailwind CSS", "Express.js",
-      "Docker", "Redis", "BullMQ", "AWS", "Jest", "RESTful APIs"
+      "Docker", "Redis", "BullMQ", "AWS", "Jest", "Vitest", "Highcharts", "RESTful APIs"
     ],
     "alumniOf": [
       {

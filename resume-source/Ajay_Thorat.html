@@ -4,42 +4,44 @@
 <meta charset="utf-8">
 <title>Ajay Thorat Resume</title>
 <style>
-  @page { size: Letter; margin: 0.5in 0.6in; }
+  @page { size: Letter; margin: 0.42in 0.55in; }
   * { box-sizing: border-box; }
   body {
     font-family: Arial, Helvetica, sans-serif;
     color: #111;
-    font-size: 10pt;
-    line-height: 1.35;
+    font-size: 9.5pt;
+    line-height: 1.3;
     margin: 0;
   }
   h1 {
     text-align: center;
-    font-size: 19pt;
+    font-size: 18pt;
     letter-spacing: 0.5px;
-    margin: 0 0 4px 0;
+    margin: 0 0 3px 0;
   }
   .contact {
     text-align: center;
-    font-size: 9.2pt;
+    font-size: 9pt;
     color: #222;
     margin-bottom: 2px;
   }
   .contact a { color: #222; text-decoration: none; }
+  a { color: #111; text-decoration: underline; text-underline-offset: 2px; text-decoration-color: #888; }
+  .role-line a, .project-title a { text-decoration: none; }
   h2 {
     color: #111;
-    font-size: 10.5pt;
+    font-size: 10pt;
     letter-spacing: 0.6px;
     border-bottom: 1px solid #111;
     padding-bottom: 2px;
-    margin: 11px 0 5px 0;
+    margin: 9px 0 4px 0;
   }
   h2 { break-after: avoid; }
-  h2:first-of-type { margin-top: 11px; }
-  p { margin: 0 0 6px 0; }
-  .skills-row { margin-bottom: 3px; }
+  h2:first-of-type { margin-top: 9px; }
+  p { margin: 0 0 5px 0; }
+  .skills-row { margin-bottom: 2.5px; }
   .skills-row b { font-weight: 700; }
-  ul { margin: 3px 0 8px 0; padding-left: 18px; }
+  ul { margin: 2px 0 6px 0; padding-left: 17px; }
   li { margin-bottom: 2px; }
   .role-line {
     display: flex;
@@ -60,36 +62,35 @@
 <body>
 
 <h1>AJAY BHIMRAO THORAT</h1>
-<div class="contact">+91-9867342315 | ajaythorat988@gmail.com | Mumbai, India</div>
-<div class="contact">github.com/AjayBThorat-20 | linkedin.com/in/ajaythorat-dev | ajaythorat.com</div>
+<div class="contact">+91-9867342315 | <a href="mailto:ajaythorat988@gmail.com">ajaythorat988@gmail.com</a> | Mumbai, India</div>
+<div class="contact"><a href="https://github.com/AjayBThorat-20">github.com/AjayBThorat-20</a> | <a href="https://www.linkedin.com/in/ajaythorat-dev/">linkedin.com/in/ajaythorat-dev</a> | <a href="https://ajaythorat.com/">ajaythorat.com</a></div>
 
 <h2>SUMMARY</h2>
-<p>Full Stack Developer with 1.8+ years of experience building and maintaining web applications with Next.js, Node.js, PostgreSQL, and Prisma. Currently the sole developer of three web applications at Mumbai Biocluster. Previous work includes data platforms for renewable energy forecasting and shipping software for e-commerce sellers. Maintainer of DevCompass, an open-source npm package.</p>
+<p>Full Stack Developer with 2.0+ years of experience building and maintaining production web applications with Next.js, TypeScript, Node.js, Express.js, PostgreSQL, and Prisma ORM. At Mumbai Biocluster, sole developer of three production platforms (IndiaPharmaHub, Yantra, Internal HRMS) and core full-stack contributor to its Event Management System (EMS). Previous work includes data platforms for renewable energy forecasting and shipping software for e-commerce sellers. Maintainer of DevCompass, an open-source npm package.</p>
 
 <h2>SKILLS</h2>
 <p class="skills-row"><b>Languages:</b> JavaScript, TypeScript, Python</p>
-<p class="skills-row"><b>Frameworks and Libraries:</b> Next.js, React.js, Node.js, Express.js, Tailwind CSS, Bootstrap, shadcn/ui, Prisma ORM, NextAuth.js</p>
+<p class="skills-row"><b>Frameworks and Libraries:</b> Next.js, React.js, Node.js, Express.js, Tailwind CSS, Bootstrap, shadcn/ui, Prisma ORM, NextAuth.js, Highcharts, Zod</p>
 <p class="skills-row"><b>Databases:</b> PostgreSQL, MySQL, MongoDB, Redis, Supabase</p>
-<p class="skills-row"><b>Backend:</b> REST APIs, JWT Authentication, Role-Based Access Control, BullMQ Job Queues, Cron Jobs, FTP/SFTP, Excel/XLSX Processing, Razorpay, AWS S3, Caching, Rate Limiting, API Security</p>
+<p class="skills-row"><b>Backend:</b> REST APIs, Server-Sent Events (SSE), JWT Authentication, Role-Based Access Control, BullMQ Job Queues, Cron Jobs, FTP/SFTP, Excel/XLSX Processing, Razorpay, AWS S3, Caching, Rate Limiting, API Security</p>
 <p class="skills-row"><b>Cloud and DevOps:</b> AWS EC2, Bluehost VPS, DigitalOcean, Linux, Nginx, PM2, Docker, GitHub Actions</p>
-<p class="skills-row"><b>Testing and Tools:</b> Jest, React Testing Library, Unit Testing, Postman, Git, GitHub</p>
+<p class="skills-row"><b>Testing and Tools:</b> Jest, Vitest, Playwright, React Testing Library, Unit Testing, Postman, Git, GitHub</p>
 
 <h2>PROFESSIONAL EXPERIENCE</h2>
 
-<div class="role-line"><span>Junior Full Stack Developer | ICT Mumbai Research Foundation (Mumbai Biocluster)</span><span class="dates">May 2026 - Present</span></div>
+<div class="role-line"><span>Junior Full Stack Developer | <a href="https://www.mumbaibiocluster.org/">ICT Mumbai Research Foundation (Mumbai Biocluster)</a></span><span class="dates">May 2026 - Present</span></div>
 <ul>
-  <li>Build and maintain three Next.js and PostgreSQL applications as the sole developer: IndiaPharmaHub, Yantra, and an internal HR management system</li>
-  <li>IndiaPharmaHub: a B2B marketplace for pharma and life-sciences sellers and buyers, with GST/PAN verification, product and service catalogs, quotations, chat, and Razorpay subscription billing. The platform received the India Innovation Catalyst Award at #Biologics2025, before the rebuild</li>
-  <li>Yantra: a marketplace for lab instrument booking and sample testing in which an admin mediates between clients and labs, with permission-based access control, quotations, purchase orders, invoices, and Razorpay payments</li>
-  <li>Internal HR management system: attendance, leave, payroll, KPI reviews, recruitment, and meeting-room booking modules on a 41-model Prisma schema</li>
-  <li>Rebuilt IndiaPharmaHub as a single TypeScript Next.js 16 application, replacing an Express and Sequelize API and a separate Pages Router client; added Redis caching, rate limiting, and server-sent events, and migrated the database to Prisma and PostgreSQL with a re-runnable script that also remapped S3 files</li>
-  <li>Reduced layout shift on the IndiaPharmaHub products page (CLS 0.112 to 0.006) and removed about 150 KB of unused JavaScript for buyers through code splitting</li>
-  <li>Wrote a script that runs only the Jest tests affected by a code change, using the import dependency graph; the IndiaPharmaHub suite has 520+ test files</li>
-  <li>Deploy and manage the applications on AWS EC2 and Bluehost VPS</li>
-  <li>Gathered feedback on IndiaPharmaHub and Yantra from speakers and industry leaders at PCG 2026, a pharma symposium organized by Mumbai Biocluster with 400+ delegates</li>
+  <li>Build and maintain four Next.js and PostgreSQL platforms at Mumbai Biocluster: sole developer of IndiaPharmaHub (344 commits), Yantra (175 commits), and Internal HRMS (149 commits), and core backend/frontend contributor to Event Management System (146 commits)</li>
+  <li><a href="https://www.indiapharmahub.com/">IndiaPharmaHub</a> (<a href="https://www.indiapharmahub.com/">indiapharmahub.com</a>): rebuilt two-service Express/Sequelize app into a unified Next.js 16 + Prisma 7 TypeScript platform (55 models) with Redis caching, Lua rate limiting, live auto-reviving SSE, S3/Sharp media resizing, QuotationOffer workflows, EmailActivity campaigns (Gmail CSS-inlining &amp; RFC 8058 unsubscribe), and SEO/GEO pages (India Innovation Catalyst Award winner at #Biologics2025)</li>
+  <li><a href="https://yantra.mumbaibiocluster.org/">Yantra</a> (<a href="https://yantra.mumbaibiocluster.org/">yantra.mumbaibiocluster.org</a>): built a blind-matched lab instrument and sample-testing marketplace (57 models) separating cart-based Quick Study from a guided Custom Study wizard, adding Razorpay payment reconciliation, atomic consecutive GST invoicing, /lab-work paid gating, Sharp image compression, and chunked streaming Excel bulk uploads</li>
+  <li><a href="https://hrms.mumbaibiocluster.org/">Internal HRMS</a> (<a href="https://hrms.mumbaibiocluster.org/">hrms.mumbaibiocluster.org</a>): engineered a 47-model platform for attendance &amp; shifts, financial-year 1.25/month leave accruals &amp; Leave Tracker with reporting-line approvals, HR-uploaded PDF salary slips, Skill KPIs with bulk Excel imports, Meeting Rooms, Celebrations, Redis-cached live RBAC, and 'Mark as left' offboarding archives</li>
+  <li><a href="http://events.mumbaibiocluster.org/">Event Management System</a> (<a href="http://events.mumbaibiocluster.org/">events.mumbaibiocluster.org</a>): built multi-floor SVG Venue Map editors &amp; QR wayfinding, Abstracts/Call for Papers with XSS-safe Tiptap rich text, Attendance Cards, SSE Event Gamification, Speaker Travel, B2B Partner Matchmaking, and single-company UI migration across Express.js &amp; Next.js 16</li>
+  <li>Drove performance &amp; security hardening across platforms: cut IPH products CLS from 0.112 to 0.006 (~150 KB JS removed for buyers), reduced HRMS initial HTML payloads from 605 KB to 141 KB, and fixed 24+ audit findings (SVG XSS blocking, magic-byte file checks, IDOR fixes, sessionVersion revocation)</li>
+  <li>Built dependency-graph test-affected runners across IPH (611 test files), HRMS (138+ Jest &amp; 27 Playwright specs), and EMS (V8 test-impact coverage via Vitest) to run only transitively affected suites cleanly</li>
+  <li>Deploy and operate applications on AWS EC2 and Bluehost VPS (PM2, Nginx, daily logs, crons), and gathered direct user feedback on IPH &amp; Yantra from 400+ delegates at PCG 2026</li>
 </ul>
 
-<div class="role-line"><span>Junior Full Stack Developer | Renewalytics Services Pvt. Ltd.</span><span class="dates">March 2025 - March 2026</span></div>
+<div class="role-line"><span>Junior Full Stack Developer | <a href="https://www.renewalytics.in/">Renewalytics Services Pvt. Ltd.</a></span><span class="dates">March 2025 - March 2026</span></div>
 <ul>
   <li>Rebuilt the FNS forecasting and scheduling platform, which manages 3.22+ GW of renewable energy capacity across 34+ sites, and improved application performance by up to 80% with caching, memoization, and Context API changes</li>
   <li>Built ExcelFlow, a reporting application for 33 solar and wind plants, using BullMQ to process XLSB files of 15 MB or more with 16+ sheets in parallel, with automated email delivery of reports</li>
@@ -100,7 +101,7 @@
   <li>Worked directly with 10+ renewable energy clients to gather requirements</li>
 </ul>
 
-<div class="role-line"><span>Full-Stack Developer Intern | ShypBUDDY Pvt. Ltd.</span><span class="dates">March 2024 - September 2024</span></div>
+<div class="role-line"><span>Full-Stack Developer Intern | <a href="https://shypbuddy.net/">ShypBUDDY Pvt. Ltd.</a></span><span class="dates">March 2024 - September 2024</span></div>
 <ul>
   <li>Built admin and user panels with Next.js, React, Tailwind CSS, Clerk, and PostgreSQL</li>
   <li>Integrated 7+ courier APIs (Delhivery, DTDC, Ekart, Shadowfax, Xpressbees, Amazon) and the Shopify API for order syncing</li>
@@ -108,8 +109,8 @@
 </ul>
 
 <h2>OPEN SOURCE</h2>
-<div class="role-line"><span>DevCompass | npm Package Maintainer</span><span class="dates">March 2026 - Present</span></div>
-<div class="entry-sub">Dependency health checker for JavaScript projects. 50 releases, 8,700+ total downloads. npmjs.com/package/devcompass</div>
+<div class="role-line"><span><a href="https://devcompass.ajaythorat.com/">DevCompass</a> | npm Package Maintainer</span><span class="dates">March 2026 - Present</span></div>
+<div class="entry-sub">Dependency health checker for JavaScript projects. 50 releases, 8,700+ total downloads. <a href="https://npmjs.com/package/devcompass">npmjs.com/package/devcompass</a> | <a href="https://devcompass.ajaythorat.com/">devcompass.ajaythorat.com</a></div>
 <ul>
   <li>Publish and maintain a CLI that scans npm dependencies for known vulnerabilities (OSV, NVD), outdated and unused packages, and license conflicts</li>
   <li>Added AI-based recommendations through four providers: OpenAI, Anthropic, Google, and local Ollama</li>
@@ -121,12 +122,12 @@
 </ul>
 
 <h2>PROJECTS</h2>
-<div class="project-title">Crime Predict</div>
+<div class="project-title"><a href="https://github.com/AjayBThorat-20/Crime-Predict">Crime Predict</a> (<a href="https://github.com/AjayBThorat-20/Crime-Predict">github.com/AjayBThorat-20/Crime-Predict</a>)</div>
 <div class="project-stack">React.js, Python, Django, SQLite3, JWT, REST APIs</div>
 <ul>
   <li>Built a full-stack web application for crime data analysis for law enforcement in India, with JWT authentication, admin and user interfaces for managing crime data, data visualization, and a news feed</li>
 </ul>
-<div class="project-title">LinkedIn Clone</div>
+<div class="project-title"><a href="https://github.com/AjayBThorat-20/linkedin-clone">LinkedIn Clone</a> (<a href="https://github.com/AjayBThorat-20/linkedin-clone">github.com/AjayBThorat-20/linkedin-clone</a>)</div>
 <div class="project-stack">Next.js, Node.js, MongoDB, Tailwind CSS, NextAuth.js, REST APIs</div>
 <ul>
   <li>Built a professional networking application with Google OAuth, user profiles, a post feed with create, edit, and delete, and light and dark themes</li>

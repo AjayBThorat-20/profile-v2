@@ -110,14 +110,14 @@ export type RealSyncProjectData = {
       endDate: null,
       companyUrl: "https://www.mumbaibiocluster.org/",
       shortName: "Mumbai Biocluster",
-      seoDescription: "Ajay Thorat is the sole developer of IndiaPharmaHub, Yantra and an internal HRMS at Mumbai Biocluster (ICT Mumbai), built on Next.js and PostgreSQL.",
-      techStack: "Next.js 16, TypeScript, Prisma ORM (adapter-pg), PostgreSQL, NextAuth v5, Razorpay, AWS S3, AWS EC2, Bluehost VPS, Redis, BullMQ, Tailwind CSS, shadcn/ui, Zod, Jest",
+      seoDescription: "Ajay Thorat builds IndiaPharmaHub, Yantra, HRMS, and an Event Management System at Mumbai Biocluster (ICT Mumbai) with Next.js & Express.",
+      techStack: "Next.js 16, TypeScript, Express.js, Prisma ORM (adapter-pg), PostgreSQL, NextAuth v5, Razorpay, AWS S3, AWS EC2, Bluehost VPS, Redis, BullMQ, Tailwind CSS, Highcharts, Zod, Jest, Vitest",
       details: [
         {
           id: 1,
           title: "overview",
           picture: "/Images/Experience/MBC/mbc.png",
-          data: "Working as a Junior Full Stack Developer at Mumbai Biocluster (ICT Mumbai Research Foundation), a Section-8 nonprofit based at ICT Mumbai in Matunga. The organization operates a single-use cGMP facility and works to translate early-stage startup and academic innovations into clinical-stage biotechnology, supporting startups, academic institutions, MSMEs, and industry partners across cancer, rare disease, and biologics research. Within this role I am the sole full-stack developer building and maintaining three production platforms for the organization: IndiaPharmaHub (IPH), a pharma/biopharma outsourcing marketplace; Yantra, a lab-instrument-booking and sample-testing marketplace built on the same architecture; and an internal HRMS covering attendance, payroll, KPI reviews, and recruitment for the organization itself."
+          data: "Working as a Junior Full Stack Developer at Mumbai Biocluster (ICT Mumbai Research Foundation), a Section-8 nonprofit based at ICT Mumbai in Matunga. The organization operates a single-use cGMP facility and works to translate early-stage startup and academic innovations into clinical-stage biotechnology, supporting startups, academic institutions, MSMEs, and industry partners across cancer, rare disease, and biologics research. Within this role I have built and maintained four production platforms for the organization: IndiaPharmaHub (IPH), a pharma/biopharma outsourcing marketplace; Yantra, a lab-instrument-booking and sample-testing marketplace; an internal HRMS covering attendance, financial-year leave accruals, PDF salary slips, Skill KPIs, and recruitment; and Mumbai Biocluster's Event Management System (EMS), co-developed across an Express/Prisma API and a Next.js 16 frontend."
         },
         {
           id: 2,
@@ -125,21 +125,22 @@ export type RealSyncProjectData = {
           picture: "/Images/Experience/MBC/mbc.png",
           data: {
             platformOwnership: [
-              "Sole full-stack developer on three production Next.js platforms — authored 197 of the ~200 commits on IndiaPharmaHub, 125 of 125 commits on Yantra, and 77 of 77 commits on the internal HRMS — owning architecture, Prisma schema design, and feature delivery end-to-end from spec to deployment.",
-              "Designed and evolved three independent PostgreSQL schemas covering identity verification, catalog/taxonomy, quotations, messaging, reviews, audit logging, notifications, and webhook events (IPH/Yantra, 50+ models each), plus attendance, payroll, KPI reviews, and recruitment (HRMS, 41 models)."
+              "Sole full-stack developer on three production Next.js platforms — authored 344 of 347 commits on IndiaPharmaHub, 175 of 175 commits on Yantra, and 149 of 149 commits on the internal HRMS — owning architecture, Prisma schema design, security hardening, and feature delivery end-to-end from spec to deployment.",
+              "Core full-stack contributor on Mumbai Biocluster's Event Management System (146 commits: 62 on the Express/Prisma backend + 84 on the Next.js 16 frontend), building multi-floor Venue Maps, Abstracts/Call for Papers, Attendance Cards, live Event Gamification, Speaker Travel, B2B Matchmaking, and the single-company UI overhaul.",
+              "Designed and evolved four PostgreSQL/Prisma schemas spanning identity verification, marketplaces, quotations, invoicing, messaging, reviews, audit logging, and notifications (IPH 55 models, Yantra 57 models), internal operations (HRMS 47 models), and event workflows (EMS 115-model API)."
             ],
             backendAndIntegrations: [
-              "Integrated Razorpay for subscriptions/billing, AWS S3 for file uploads with presigned URLs and a media-proxy pipeline that pre-shrinks oversized images server-side, NextAuth v5 for authentication, and nodemailer for transactional email.",
-              "Built bulk data workflows on ExcelJS/xlsx for CSV/XLSX import and export (bulk product/account/instrument uploads with validation, duplicate prevention, and status/import history tracking), and PDF generation with pdf-lib.",
-              "Implemented GST/PAN-based verification workflows so sellers, buyers, labs, and clients are vetted before they can transact on either platform."
+              "Integrated Razorpay (webhooks + direct API reconciliation) for subscriptions and automated GST invoicing, AWS S3 for file uploads with presigned URLs, Sharp media compression/resizing, NextAuth v5 for authentication, and nodemailer with CSS-inlined CID-image campaigns and RFC 8058 one-click unsubscribe.",
+              "Built bulk data pipelines on ExcelJS/xlsx with chunked streaming progress (BulkUploadPanel), cascading dropdown templates, per-row validation, duplicate prevention, and downloadable error workbooks alongside pdf-lib GST invoice and HR salary slip workflows.",
+              "Implemented GST/PAN verification, RBAC permission matrices with Redis-cached access lookups, and role-scoped visibility gates across buyer, seller, lab, staff, organizer, and participant workflows."
             ],
             qualityAndTooling: [
-              "Wrote a custom dependency-graph-based \"test-affected\" Jest runner (madge-based, resolves the tsconfig @/* alias) so CI only re-runs tests transitively impacted by a change instead of the full suite — backs 520+ colocated test files on IndiaPharmaHub.",
-              "Enforced canonical Tailwind utility conventions (rounded-md over arbitrary values, has-[] selectors, standard easing) across both codebases for design-system consistency.",
-              "Made deliberate build-vs-revert calls under sole ownership — see the Yantra Custom Study note below — rather than shipping a duplicate feature path."
+              "Built dependency-graph change-impact test runners (madge-based test-affected on IPH backing 611 test files, plus import-graph / V8-coverage runners on HRMS and EMS) so verification re-runs only affected suites while CI retains full regression checks.",
+              "Enforced canonical Tailwind CSS v4 utilities, React hydration/bfcache safety, and structured daily production logging across all four platforms.",
+              "Made deliberate build-vs-simplify engineering calls — unifying redundant flows, removing unused subsystems cleanly after schema verification, and writing security audit remediations."
             ],
             infrastructure: [
-              "Deploy and manage the platforms across AWS EC2 and Bluehost VPS instances, handling server setup, environment configuration, and release deployment myself alongside the application code."
+              "Deploy and manage applications across AWS EC2 and Bluehost VPS instances, handling PM2 process watchdogs, environment setup, cron automation, and release verification alongside feature engineering."
             ]
           }
         },
@@ -156,7 +157,7 @@ export type RealSyncProjectData = {
             overview: [
               "A B2B marketplace connecting verified pharma, biopharma, and life-sciences sellers and buyers across India for outsourcing R&D, manufacturing, testing, packaging, regulatory support, and technology needs.",
               "One account can hold a Seller profile, a Buyer profile, or both, with GST/PAN verification before a user can transact.",
-              "The platform received the India Innovation Catalyst Award from the DBT Secretary of India at #Biologics2025, before this rebuild. I rebuilt the application after joining in 2026 and am its sole developer (197 of 200 commits)."
+              "The platform received the India Innovation Catalyst Award from the DBT Secretary of India at #Biologics2025, before this rebuild. I rebuilt the application after joining in 2026 and am its sole developer (344 of 347 commits)."
             ],
             legacyPlatform: [
               "Inherited a two-part codebase: an Express and Sequelize REST API with Socket.io chat (about 13,500 lines of JavaScript, 32 models, no automated tests) and a separate Next.js Pages Router client (about 44,000 lines) that called it over HTTP.",
@@ -164,28 +165,27 @@ export type RealSyncProjectData = {
               "The single EC2 server ran out of disk space and crashed; I restored it and assigned an Elastic IP."
             ],
             newArchitecture: [
-              "Replaced the two-service setup with one TypeScript application on Next.js 16 (App Router): 49 server-action modules, 120 library modules, and 12 API routes for uploads, webhooks, real-time events, health checks, and cron jobs.",
-              "Moved from Sequelize to Prisma 7 (adapter-pg) on PostgreSQL with 52 models, cuid identifiers in place of auto-increment IDs, and the pg_trgm extension for typo-tolerant search.",
-              "Replaced JWT middleware with NextAuth v5 sessions, with admin roles re-checked against the database, and split identity into User, Admin, SellerProfile, and BuyerProfile.",
-              "Added Redis for caching with TTL jitter, a Lua-script rate limiter, and pub/sub behind server-sent events, which replaced Socket.io for chat and notifications.",
+              "Replaced the two-service setup with one TypeScript application on Next.js 16 (App Router): unified (app) shell across dashboard and public catalog routes, full server-action try/catch wrappers, and modular service layers.",
+              "Moved from Sequelize to Prisma 7 (adapter-pg) on PostgreSQL with 55 models, cuid identifiers in place of auto-increment IDs, and the pg_trgm extension for typo-tolerant search.",
+              "Replaced JWT middleware with NextAuth v5 sessions, with admin roles re-checked against the database, and split identity into User, Admin, SellerProfile, and BuyerProfile (with audited admin Buyer-to-Seller conversion).",
+              "Added Redis for caching with TTL jitter, a Lua-script rate limiter, and dual in-process + auto-reviving Redis pub/sub driving live SSE updates and RealtimeRouterRefresh across views.",
               "Moved file storage to AWS SDK v3 with presigned URLs, magic-byte upload validation, and a media proxy that resizes large images before next/image serves them.",
-              "Added idempotent Razorpay webhook handling, plan-based limits, and cron routes for plan reminders, onboarding reminders, and an email queue."
+              "Added idempotent Razorpay webhook handling, plan-based limits, daily plain-English file logging (logs/dd-mm-yyyy.log with 1/min outage throttling), and cron routes for reminders and email queues."
             ],
             newFeatures: [
-              "Guest browsing of products, services, and providers without login, with in-place sign-up, SEO metadata, JSON-LD, sitemap, and llms.txt.",
-              "Role-specific dashboards with recharts trend charts, a seller Leads page, and hot or cold lead scoring based on recency, pipeline stage, buyer intent, and deal size.",
-              "Typo-tolerant search, location-based ranking (same city, then state, then country), and plan-based limits on directory results.",
-              "Wishlist, product and service reviews with rating aggregation, and quotation cards shown inside chat threads.",
-              "Pricing plans with a super-admin switch to enable or disable pricing enforcement per role.",
-              "Admin tools: audit log, support tickets, product approval workflow with seller review of admin-added products, bulk approve, reject, and delete, and admin-onboarded accounts.",
-              "Excel bulk upload for products, services, categories, product structures, locations, and accounts, with cascading dropdowns, per-row validation, and downloadable error reports.",
-              "Account deletion that archives records to separate tables first, and disposable-email blocking at sign-up."
+              "Guest browsing of products, services, and providers without login (plus /services/<slug> and /how-it-works pages, 12-per-page photo provider cards), in-place sign-up, homepage event/review-contest announcement modal, SEO/GEO metadata, JSON-LD (FAQPage/ContactPage/Article), sitemap, IndexNow, and llms.txt.",
+              "Role-specific dashboards with recharts trend charts, a seller Leads page with clickable Top Performing Listings filters, and hot/cold lead scoring based on recency, pipeline stage, buyer intent, and deal size.",
+              "Formal priced QuotationOffer workflow (seller send/re-send offers, buyer negotiate/accept/decline/cancel, auto-generated offer PDFs, audit logging) plus quotation cards shown inside chat threads.",
+              "Admin Email Activities bulk campaign suite (/admin/email-activities) with Gmail-safe CSS variable/style inlining, inline CID images, CSV/XLSX bulk recipients, Desktop/Mobile previews, and RFC 8058 one-click List-Unsubscribe + /api/email-unsubscribe opt-out.",
+              "3-step guest Product Review form (/#review) backed by atomic file-locked storage, progressive 50-item scrollable catalog picker, and Admin Web Activities analytics.",
+              "Typo-tolerant search, location-based ranking (same city, then state, then country), Brand/spec filtering, wishlist, and pricing plans with Super Admin role-based toggles.",
+              "Admin tools: audit log, support tickets, pending_seller_review approval workflow, bulk approve/reject/activate/delete, Excel bulk uploads with error-report exports, archive-backed account deletion, and disposable-email blocking."
             ],
             technicalHighlights: [
               "Wrote a re-runnable migration script that moved the legacy Sequelize database into the new schema and remapped S3 files to a new key scheme, with compare and backfill scripts to find duplicate or dangling records.",
-              "Fixed security issues found in code review, including stored XSS through SVG uploads, IDOR on support tickets, and non-atomic payment and approval updates.",
-              "Reduced layout shift on the products page (CLS 0.112 to 0.006) and removed about 150 KB of unused JavaScript through code splitting.",
-              "Built a Jest runner that runs only the tests affected by a change, using the import dependency graph; the repository has 520+ test files."
+              "Fixed security issues found in full code audits, upgrading Next.js/NextAuth, swapping npm xlsx for SheetJS's patched CDN release against prototype-pollution/ReDoS CVEs, blocking SVG stored XSS, closing support-ticket IDORs, and making conversation/payment updates atomic.",
+              "Resolved stale cross-page SSE bugs by reviving dead Redis publishers every 10s alongside an in-process bus and replacing manual dashboard refresh buttons with live automatic sync.",
+              "Reduced layout shift on the products page (CLS 0.112 to 0.006), removed ~150 KB of unused JS for buyers via code splitting, and built a madge dependency-graph Jest runner backing 611 test files."
             ]
           }
         },
@@ -202,18 +202,19 @@ export type RealSyncProjectData = {
           data: {
             overview: [
               "A sister marketplace to IndiaPharmaHub: connects Clients who need lab instrument bookings and sample/analytical testing with verified Labs, with Admin mediating every interaction — Client and Lab never see each other's identity directly.",
-              "Sole developer on this platform: 125 of 125 commits, full ownership of schema, RBAC, and every feature shipped."
+              "Sole developer on this platform: 175 of 175 commits across 57 Prisma models, owning architecture, RBAC, billing/GST compliance, and end-to-end delivery."
             ],
             features: [
-              "Granular, database-driven RBAC (Permission, PermissionGroup, Role models) replacing blanket admin/user role checks across the app.",
-              "Instrument catalog and booking with availability blocks, sample intake and tracking, a quotation-to-purchase-order-to-study-plan pipeline, invoicing, shipments, and lab reports with separate client-facing and internal-traceability renders from one underlying record.",
-              "Admin-in-the-middle messaging (CLIENT_ADMIN / LAB_ADMIN / SUPPORT thread types, deliberately no direct client-lab channel), escalations, reviews, wishlist, and notifications.",
-              "URL-synced list filters (search/status/date/category/sort/page), lab-catalog bulk-upload templates generated as real .xlsx files, and error boundaries with loading fallbacks to stop blank-screen navigations."
+              "Split study workflows: separated Quick Study (project-less cart Quotations tracking DRAFT -> PAYMENT_DONE -> CLOSED) from Custom Study (/studies guided multi-step wizard capturing molecule weight/characteristics, buffer, CoA/MSDS uploads, searchable catalog test dropdowns, and optional blind instrument selection).",
+              "Razorpay billing & GST compliance: webhook + direct API payment capture/reconciliation on Billing load, configurable GST rate (default 18%) & GSTIN settings, and atomic consecutive GST invoice numbering (INV/YY-YY/XXXXXX) + preview/generated PDFs created post-payment.",
+              "/lab-work execution gate and blind-matching safeguards: keeps unpaid Quick Study samples hidden from labs (LAB_WORKABLE_QUOTATION_WHERE), strips lab identity/city/coordinates from client responses, and routes messaging through Admin-mediated threads (CLIENT_ADMIN / LAB_ADMIN / SUPPORT).",
+              "Domain-tailored pre-login experience (/browse, /catalog with 'Start from the science' discipline cards and withoutPrices gate) and prepare-plus-streaming chunked bulk uploads (BulkUploadPanel with progress bars, stop controls, and Admin Test Catalog import).",
+              "Granular database-driven RBAC (Permission, PermissionGroup, Role), URL-synced list filters, searchable AdminAssigneePicker for sample/study assignment, and SSR/skeleton loading across 42 routes."
             ],
             technicalHighlights: [
-              "Built a full AI-powered \"Custom Study\" intake subsystem (new thread type, intake model, assistant stub, admin queue) and then deliberately reverted it the same day after determining the existing quotation-to-study-plan pipeline already covered the same use case — verified zero database rows referenced the removed schema before dropping it, rather than leave two competing concepts in the app.",
-              "Iteratively simplified the Instrument model as the pricing-tier design matured — removed fixed pricing, structure, subcategory, and capacity/location fields — each change backed by its own Prisma migration.",
-              "Replaced full-page refreshes with targeted component updates and added granular RBAC enforcement in place of blanket admin checks."
+              "Added Sharp image bandwidth compression (avatars/KYC/chat), WebP/JPEG /api/files?w= renditions with 96px thumbnails, browser gzip + brotli/gzip bulk upload/template transport, SSR page-1 /browse and /catalog, and Bfcache/StaleDeployment guards.",
+              "Executed full security and billing audit documented in fixed.md: document ownership checks, RBAC privilege-escalation guards, non-blocking Redis SCAN+UNLINK cleanup, PostgreSQL EXCLUDE booking overlap + advisory locks, and reduced admin dashboard queries from 26 to 9.",
+              "Iteratively simplified Instrument taxonomy (dropping InstrumentSubcategory, InstrumentStructure, fixedPrice, and redundant location fields in favor of primary LabAddress) and rejected a redundant AI intake path once the quotation-to-study-plan pipeline already solved the workflow cleanly."
             ]
           }
         },
@@ -227,25 +228,47 @@ export type RealSyncProjectData = {
           ],
           data: {
             overview: [
-              "An internal HR management system built for Mumbai Biocluster itself, not client-facing: attendance, leave, payroll, KPI reviews, recruitment, assets, announcements, training, and company policies in one platform.",
-              "Sole developer: 77 of 77 commits, 41 Prisma models spanning attendance/regularization, leave balances, payroll runs and salary slips, KPI cycles/assignments/reviews, job postings/applications/interviews, assets, internal chat, tasks, reimbursements, and job referrals."
+              "An internal HR management system built for Mumbai Biocluster itself: attendance & shift tracking, financial-year leave accruals & tracker, HR-uploaded PDF salary slips, Skill & review KPIs, recruitment, assets, meeting rooms, announcements, training, and policies in one platform.",
+              "Sole developer: 149 of 149 commits across 47 Prisma models and 57 Jest/Playwright test files, covering full-stack architecture, security audit remediation, and performance engineering."
             ],
             features: [
-              "Attendance with session tracking and a regularization workflow, leave balances, payroll runs with generated salary slips, and an audit log across sensitive actions.",
-              "A full recruitment pipeline (job postings, applications, interview scheduling) and a KPI cycle system with templates, assignments, reviews, and comments.",
-              "Internal chat with group messaging and file sharing, task assignment with comments, company announcements with read-tracking, training enrollment, and a company-policy/holiday calendar with read-tracking.",
-              "Asset management with an asset log, reimbursement requests, and an employee job-referral flow."
+              "Financial-Year Leave Engine & Regularization: dynamic LeaveTypeConfig accruing 1.25 days/month with 15th-day joining/leaving cutoffs, 3-month probation split into Unpaid Leave, year-end carry-forward, monthly Leave Tracker grid (/leaves/tracker), and reporting-line approval for Apply Leave & Attendance Regularization.",
+              "HR PDF Salary Slips & Offboarding: replaced automated payroll math with HR-uploaded PDF slips downloaded securely in-app on salary/leave/reimbursement views, plus 'Mark as left' offboarding that tombstones work emails for reuse and archives records into DeletedUser.",
+              "Skill & Performance KPIs + Bulk Imports: added SkillKpi (individual and team-wide skill KPIs alongside KPI cycles/reviews), daily colleague Celebrations popup with Wish notifications, Highcharts attendance analytics, and Excel bulk import templates for users, leaves, KPI templates, and assignments.",
+              "Attendance & shifts, Meeting Room bookings (8AM-8PM serializable conflict lock), recruitment pipeline (jobs, applications, interviews, referrals), internal group chat, tasks, reimbursements, and private-uploads file authorization (/api/files/[id])."
             ],
             technicalHighlights: [
-              "Drove a sustained frontend performance pass: code-split non-default tabs across KPI, Reports, Settings, and Policies; disabled Next.js Link prefetch on always-visible nav and dashboard links; inlined critical CSS to remove a render-blocking stylesheet request.",
-              "Seeded the root layout, dashboard cards, and multiple context providers server-side to kill client-side loading flashes, and fixed a session-loading race that was wiping SSR-hydrated context data.",
-              "Closed SSE connections on pagehide so pages qualify for the back/forward cache, and gave SSE reconnects their own rate-limit bucket separate from normal API traffic.",
-              "Used BullMQ and node-cron for background jobs (payroll processing, notifications) alongside Redis-backed caching."
+              "Moved granular permissions out of JWT cookies into Redis-cached per-request lookup (live-access.ts) alongside Recruiter, Finance Officer, IT Admin, Office Admin, and People Ops role templates — keeping session cookies safely below Nginx's 4 KB header limit.",
+              "Resolved 24+ audit findings (session-revoking password resets, atomic lockouts, nonce CSP, EXIF-stripped square WebP avatars, role-ceiling guards, SSR-seeded contexts without empty-state flashes) backed by 138+ Jest unit tests, dependency-graph test-affected.js, and 27 Playwright E2E specs.",
+              "Drove major payload & layout wins: converted sidebar to a 68px->220px hover rail, added layout-matched skeletons across 32 pages, code-split non-default tabs, and removed experimental.inlineCss (cutting initial HTML payload from 605 KB to 141 KB on dashboard and 489 KB to 24 KB on landing)."
             ]
           }
         },
         {
           id: 6,
+          title: "project 4: Event Management System (EMS)",
+          picture: "/Images/Experience/MBC/mbc.png",
+          url: "http://events.mumbaibiocluster.org/",
+          data: {
+            overview: [
+              "A full-stack event operations platform built for Mumbai Biocluster to run conferences, workshops, exhibitors, speakers, ticketing, and on-site attendee logistics across a dual-repo Express/Prisma backend and Next.js 16 frontend.",
+              "Core full-stack contributor (146 commits by Ajay: 62 in ems-backend + 84 in ems-frontend) collaborating with the engineering team on major end-to-end features, single-company architecture migration, and UI platform standardization."
+            ],
+            features: [
+              "Interactive Multi-Floor Venue Map (v1–v3): SVG floor-plan designer (polygons, Paint-style shapes, wall-snapping doors/windows, layer locking, booth linking, PNG/print export, templates, version history) and live cross-floor participant viewer with 'You are here' QR deep-links preserved through sign-in.",
+              "Abstracts / Call for Papers & Rich Text: author draft/submit/withdraw flows, configurable form builders, topic limits, blind review & auto-assignment, content library, and XSS-safe Tiptap RichTextEditor/RichTextView parsing.",
+              "Attendance Cards & Live Event Gamification: drag/resize badge template designer with @napi-rs/canvas server previews + .xlsx export, plus real-time Event Games (Quiz console with auto-close, Polls & Predictions, Booth Challenge, Networking Bingo, big-screen display, and tab-aware SSE countdowns).",
+              "Speaker/Team Travel & B2B Partner Matchmaking: Travel workspace (Trips | Rides | Payments | Cars, Uber/Ola/agency rides, reimbursement tracking) and profile-driven B2B meeting matchmaking with FIFO waitlists, room ops board, and capacity-bounded CountStepper headcounts."
+            ],
+            technicalHighlights: [
+              "Migrated both backend and frontend from multi-organization tenancy to a unified single-company Mumbai Biocluster model (/manage/events/:id, SUPER_ADMIN lifecycle gates, human-readable URL slugs, /events unifying Discover & My Events, 3-tier visibility matrix, and background export/import runs).",
+              "Standardized frontend components with Highcharts dashboards, unified ListCard/FilterToolbar/InfoTip primitives, redesigned public landing hero + SignInModal + same-origin /api/v1 auth proxy, right-hand Session Details drawer, and mobile-friendly Select Tickets checkout.",
+              "Built import-graph verification (scripts/affected.mjs with V8 test-impact coverage) to cut verification times from ~13 minutes to only affected suites, alongside resolving all 294 frontend lint errors and Windows App Control lazy loading for @napi-rs/canvas."
+            ]
+          }
+        },
+        {
+          id: 7,
           title: "event: PCG 2026 Symposium",
           picture: "/Images/Experience/MBC/mbc.png",
           photos: [
@@ -275,10 +298,10 @@ export type RealSyncProjectData = {
           }
         },
         {
-          id: 7,
+          id: 8,
           title: "conclusion",
           picture: "/Images/Experience/MBC/mbc.png",
-          data: "Since joining Mumbai Biocluster, I've been the sole full-stack developer behind three production platforms built for ICT Mumbai Research Foundation — IndiaPharmaHub, a pharma outsourcing marketplace; Yantra, a lab-instrument-booking and sample-testing marketplace; and an internal HRMS running the organization's own attendance, payroll, and recruitment operations. Owning all three end-to-end has meant designing independent Postgres/Prisma schemas, wiring payments, storage, and verification workflows, building my own CI test tooling, driving a real frontend performance pass, and making the judgment calls that come with sole ownership — including building then deliberately reverting a redundant AI subsystem once a simpler existing flow was shown to already solve the problem. Outside the codebase, I was part of the team behind PCG 2026, where I heard what speakers and industry leaders need from IndiaPharmaHub and Yantra directly from them. The role has deepened my experience designing multi-sided, trust-and-verification-driven marketplaces and internal line-of-business systems alike, both at production scale."
+          data: "At Mumbai Biocluster (ICT Mumbai Research Foundation), I have served as the sole full-stack developer behind three production platforms — IndiaPharmaHub, Yantra, and our internal HRMS — alongside contributing 146 commits across backend and frontend to Mumbai Biocluster's Event Management System (EMS). Across these four systems I have owned PostgreSQL/Prisma schemas, Razorpay and GST billing, S3/Sharp media pipelines, multi-floor interactive SVG editors, real-time SSE games/chat, security audits, dependency-graph test tooling, and cloud deployments, while collaborating on-site with delegates and speakers at PCG 2026 to turn direct user feedback into production software."
         }
       ],
       detailPageUrl: "/details"

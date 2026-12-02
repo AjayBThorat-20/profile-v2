@@ -13,7 +13,7 @@ export default function About() {
   const isRevealed = useScrollReveal(sectionRef);
 
   const highlights = [
-    `${getYearsOfExperienceLabel()} years of full-stack experience, now the sole developer behind three production platforms at Mumbai Biocluster: IndiaPharmaHub, Yantra, and an internal HRMS`,
+    `${getYearsOfExperienceLabel()} years of full-stack experience across four production platforms at Mumbai Biocluster: sole developer of IndiaPharmaHub, Yantra, and HRMS, and core contributor to EMS`,
     "Part of the Mumbai Biocluster team behind PCG 2026 (400+ delegates, 70+ speakers), gathering feedback on IndiaPharmaHub and Yantra directly from industry leaders",
     "Built and maintain DevCompass, an open-source npm CLI tracking 500+ packages for CVE and deprecation risk",
     "Shipped production systems — FNS and ExcelFlow — at Renewalytics, helping manage 3.22+ GW of renewable energy capacity across 34+ sites",
