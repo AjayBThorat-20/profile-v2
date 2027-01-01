@@ -5,6 +5,23 @@ import {
 } from "@/lib/experience";
 
 export const DEFAULT_SITE_URL = "https://ajaythorat.com";
+export const PRIMARY_PORTRAIT_PATH = "/Images/Profile/ajay-thorat-1x1.jpg";
+export const PORTRAIT_4X3_PATH = "/Images/Profile/ajay-thorat-4x3.jpg";
+
+export function getPrimaryPortraitImageObject(siteUrl: string) {
+  const url = `${siteUrl}${PRIMARY_PORTRAIT_PATH}`;
+  return {
+    "@type": "ImageObject",
+    "@id": `${siteUrl}/#primaryimage`,
+    url,
+    contentUrl: url,
+    width: 960,
+    height: 960,
+    encodingFormat: "image/jpeg",
+    caption: "Ajay Thorat — Software Engineer and Full-Stack Developer in Mumbai",
+    representativeOfPage: true,
+  };
+}
 
 export interface PortfolioFaqItem {
   question: string;
@@ -63,7 +80,18 @@ export function getPersonStructuredData(siteUrl: string, description: string) {
     familyName: "Thorat",
     description,
     url: siteUrl,
-    image: `${siteUrl}/Images/Profile/ajay-hero.webp`,
+    image: [
+      getPrimaryPortraitImageObject(siteUrl),
+      {
+        "@type": "ImageObject",
+        url: `${siteUrl}${PORTRAIT_4X3_PATH}`,
+        contentUrl: `${siteUrl}${PORTRAIT_4X3_PATH}`,
+        width: 1200,
+        height: 900,
+        encodingFormat: "image/jpeg",
+        caption: "Ajay Thorat — Software Engineer and Full-Stack Developer in Mumbai",
+      },
+    ],
     jobTitle: "Full Stack Developer",
     hasOccupation: {
       "@type": "Occupation",
@@ -162,6 +190,7 @@ export function getProfilePageStructuredData(siteUrl: string, title: string) {
     isPartOf: { "@id": `${siteUrl}/#website` },
     mainEntity: { "@id": `${siteUrl}/#person` },
     about: { "@id": `${siteUrl}/#person` },
+    primaryImageOfPage: getPrimaryPortraitImageObject(siteUrl),
   };
 }
 

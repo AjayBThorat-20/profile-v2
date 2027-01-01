@@ -3,10 +3,12 @@ import { certificationsData } from "@/constants/about";
 import { experienceData } from "@/constants/experience";
 import { projectsData } from "@/constants/project";
 import { getAllWorkCaseStudies } from "@/lib/work";
+import { PORTRAIT_4X3_PATH, PRIMARY_PORTRAIT_PATH } from "@/lib/seo/structured-data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ajaythorat.com";
   const abs = (path: string) => `${baseUrl}${path}`;
+  const unique = (urls: string[]) => Array.from(new Set(urls));
   const updated = new Date();
 
   const projectImages = projectsData.flatMap((project) =>
@@ -17,6 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     exp.details.map((detail) => abs(detail.picture))
   );
   const profileImages = [
+    abs(PRIMARY_PORTRAIT_PATH),
+    abs(PORTRAIT_4X3_PATH),
     abs("/Images/Profile/ajay-hero.webp"),
     abs("/Images/Profile/ajay-about.webp"),
   ];
@@ -28,27 +32,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     {
       url: baseUrl,
       lastModified: updated,
-      images: [
+      images: unique([
         ...profileImages,
         ...certificationImages,
         ...projectImages,
         ...experienceImages,
-      ],
+      ]),
     },
     {
       url: `${baseUrl}/open-source/devcompass`,
       lastModified: updated,
-      images: devcompass ? devcompass.pictures.map((p) => abs(p.picture)) : [],
+      images: devcompass ? unique(devcompass.pictures.map((p) => abs(p.picture))) : [],
     },
     ...workStudies.map((study) => ({
       url: `${baseUrl}/work/${study.slug}`,
       lastModified: updated,
-      images: study.project.pictures.map((p) => abs(p.picture)),
+      images: unique(study.project.pictures.map((p) => abs(p.picture))),
     })),
     ...experienceData.map((exp) => ({
       url: `${baseUrl}/experience/details/${exp.id}`,
       lastModified: updated,
-      images: exp.details.map((detail) => abs(detail.picture)),
+      images: unique(exp.details.map((detail) => abs(detail.picture))),
     })),
   ];
 }

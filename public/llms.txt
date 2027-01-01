@@ -12,6 +12,7 @@
 - GitHub: https://github.com/AjayBThorat-20
 - npm: https://www.npmjs.com/~ajaybthorat-20
 - Website: https://ajaythorat.com
+- Portrait: https://ajaythorat.com/Images/Profile/ajay-thorat-1x1.jpg
 
 ## Quick Answers (Direct Summary)
 

@@ -20,8 +20,27 @@ describe("structured data builders", () => {
 
     expect(person["@type"]).toBe("Person");
     expect(person["@id"]).toBe(`${siteUrl}/#person`);
+    expect(person.image).toHaveLength(2);
+    expect(person.image[0]).toMatchObject({
+      "@type": "ImageObject",
+      "@id": `${siteUrl}/#primaryimage`,
+      url: `${siteUrl}/Images/Profile/ajay-thorat-1x1.jpg`,
+      contentUrl: `${siteUrl}/Images/Profile/ajay-thorat-1x1.jpg`,
+      width: 960,
+      height: 960,
+      encodingFormat: "image/jpeg",
+      representativeOfPage: true,
+    });
+    expect(person.image[1]).toMatchObject({
+      "@type": "ImageObject",
+      url: `${siteUrl}/Images/Profile/ajay-thorat-4x3.jpg`,
+      width: 1200,
+      height: 900,
+      encodingFormat: "image/jpeg",
+    });
     expect(website.author["@id"]).toBe(`${siteUrl}/#person`);
     expect(profile.mainEntity["@id"]).toBe(`${siteUrl}/#person`);
+    expect(profile.primaryImageOfPage).toEqual(person.image[0]);
   });
 
   it("builds factual SoftwareApplication schema for DevCompass without fabricated reviews", () => {
