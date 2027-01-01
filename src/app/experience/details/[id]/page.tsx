@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { experienceData } from "@/constants/experience";
 import ExperienceDetails from "@/Components/Experience/experienceDetails";
+import { safeJsonLd } from "@/lib/seo/structured-data";
 
 export function generateStaticParams() {
   return experienceData.map((exp) => ({ id: String(exp.id) }));
@@ -96,7 +97,7 @@ export default async function Page({ params }: { params: Promise<Params> }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbStructuredData) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbStructuredData) }}
       />
       <ExperienceDetails
         experience={experience}

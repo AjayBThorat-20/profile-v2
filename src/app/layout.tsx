@@ -113,7 +113,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const gaId = process.env.NEXT_PUBLIC_GA_ID;
+  const rawGaId = process.env.NEXT_PUBLIC_GA_ID?.trim();
+  const gaId =
+    rawGaId && /^(G|AW|GT|DC)-[A-Z0-9]+$/i.test(rawGaId) ? rawGaId : undefined;
   const structuredData = getPersonStructuredData(siteUrl, siteDescription);
   const websiteStructuredData = getWebsiteStructuredData(siteUrl);
 
