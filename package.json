@@ -7,9 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
     "test": "jest",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
+    "security:scan": "npx --yes devcompass@7.0.0 analyze",
+    "ci": "npm run lint && npm run typecheck && npm run test:coverage -- --ci && npm run build",
     "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {

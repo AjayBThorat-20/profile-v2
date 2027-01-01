@@ -1,0 +1,23 @@
+{
+  "$schema": "https://devcompass.ajaythorat.com/schema/config-v1.json",
+  "failOn": {
+    "severity": "high",
+    "licenses": ["GPL-3.0", "AGPL-3.0"]
+  },
+  "policy": {
+    "reachableOnly": false,
+    "failOnIncomplete": true
+  },
+  "ignore": [
+    {
+      "id": "provenance-downgrade:thinking-orbs@0.3.2",
+      "reason": "No CVE reported; upstream 0.3.2 published without Sigstore provenance attestation. Re-evaluate on next release or replace package before expiry.",
+      "expires": "2027-04-01"
+    },
+    {
+      "id": "outdated/major:@testing-library/jest-dom@6.9.1",
+      "reason": "Dev-only test matcher library; major upgrade (6.x to 8.x) deferred to a dedicated test-tooling PR.",
+      "expires": "2027-04-01"
+    }
+  ]
+}

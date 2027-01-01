@@ -1,0 +1,99 @@
+name: CD Post-Deploy Verification
+
+# Production builds deploy through Vercel Git integration on push to main.
+# Once Vercel reports a successful Production deployment, this workflow
+# smoke-checks live routes & security headers and notifies IndexNow.
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: 'Base HTTPS URL to verify (defaults to https://ajaythorat.com)'
+        required: false
+        default: 'https://ajaythorat.com'
+      run_indexnow:
+        description: 'Submit sitemap URLs to IndexNow after smoke checks pass'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify-production:
+    name: Smoke-check production & IndexNow
+    runs-on: ubuntu-latest
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'deployment_status' &&
+       github.event.deployment_status.state == 'success' &&
+       github.event.deployment_status.environment == 'Production')
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+
+      - name: Verify live routes and security headers
+        env:
+          INPUT_SITE_URL: ${{ inputs.site_url }}
+          DEPLOY_URL: ${{ github.event.deployment_status.environment_url }}
+        run: |
+          set -euo pipefail
+          BASE_URL="${INPUT_SITE_URL:-${DEPLOY_URL:-https://ajaythorat.com}}"
+          BASE_URL="${BASE_URL%/}"
+          case "$BASE_URL" in
+            https://*) ;;
+            *)
+              echo "::error::Refusing non-HTTPS target URL: $BASE_URL"
+              exit 1
+              ;;
+          esac
+
+          ROUTES=(
+            "/"
+            "/open-source/devcompass"
+            "/experience/details/3"
+            "/work/devcompass"
+            "/sitemap.xml"
+            "/robots.txt"
+            "/llms.txt"
+          )
+
+          for route in "${ROUTES[@]}"; do
+            url="${BASE_URL}${route}"
+            status=$(curl -sS -o /dev/null -w '%{http_code}' -L --max-time 20 "$url")
+            echo "$route -> HTTP $status"
+            if [ "$status" != "200" ]; then
+              echo "::error::Expected HTTP 200 for $url, got $status"
+              exit 1
+            fi
+          done
+
+          HEADERS=$(curl -sSIL --max-time 20 "${BASE_URL}/")
+          echo "$HEADERS" | grep -iq '^x-content-type-options: nosniff' || {
+            echo "::error::Missing X-Content-Type-Options: nosniff header"
+            exit 1
+          }
+          echo "$HEADERS" | grep -iq '^x-frame-options: DENY' || {
+            echo "::error::Missing X-Frame-Options: DENY header"
+            exit 1
+          }
+          if echo "$HEADERS" | grep -iq '^x-powered-by:'; then
+            echo "::error::Unexpected X-Powered-By header exposed"
+            exit 1
+          fi
+
+      - name: Submit live sitemap to IndexNow
+        if: >-
+          github.event_name == 'deployment_status' ||
+          inputs.run_indexnow == true
+        env:
+          INPUT_SITE_URL: ${{ inputs.site_url }}
+        run: |
+          BASE_URL="${INPUT_SITE_URL:-https://ajaythorat.com}"
+          npm run indexnow -- "${BASE_URL%/}"
