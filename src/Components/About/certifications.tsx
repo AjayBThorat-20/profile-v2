@@ -10,7 +10,6 @@ import { certificationsData } from "@/constants/about";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { getAccent } from "@/Components/UI/accentColor";
 import IconTile from "@/Components/UI/IconTile";
-import SectionEyebrow from "@/Components/UI/SectionEyebrow";
 import Badge from "@/Components/UI/Badge";
 
 export default function Certifications() {
@@ -43,78 +42,58 @@ export default function Certifications() {
   }, [selectedImage]);
 
   return (
-    <div id="certifications" ref={sectionRef} className={`container-custom section scroll-reveal scroll-mt-36 ${isRevealed ? "is-visible" : ""}`}>
-      <div className="max-w-7xl mx-auto space-y-12">
-        {/* Header Section */}
-        <div className="text-center space-y-4 animate-fadeIn">
-          <div className="flex justify-center">
-            <SectionEyebrow index="02" icon={FaCheckCircle} label="Verified Credentials" />
+    <div id="certifications" ref={sectionRef} className={`container-custom py-10 md:py-14 scroll-reveal scroll-mt-36 ${isRevealed ? "is-visible" : ""}`}>
+      <div className="max-w-7xl mx-auto space-y-8">
+        <div className="space-y-2 border-l-2 border-secondary/55 pl-4 py-1 max-w-2xl">
+          <div className="eyebrow">
+            <FaCheckCircle className="w-3.5 h-3.5 text-secondary" aria-hidden="true" />
+            <span>Verified Credentials</span>
           </div>
-          <p className="text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Professional certifications validating expertise and commitment to continuous learning in cutting-edge technologies.
+          <h3 className="text-2xl md:text-3xl font-black text-foreground">
+            Certifications
+          </h3>
+          <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+            Issued credentials validating data analytics, big data systems, and API engineering workflows.
           </p>
         </div>
 
-        {/* Certifications Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {certificationsData.map((cert, index) => {
             const accent = getAccent(index);
 
             return (
               <div
                 key={cert.id}
-                className={`spotlight group relative entry-card ${accent.border} p-6 overflow-hidden animate-fadeIn`}
-                style={{ animationDelay: `${index * 60}ms` }}
+                className="entry-card group p-5 flex flex-col gap-4"
               >
-                {/* Top Accent Bar */}
-                <div className={`absolute top-0 left-0 right-0 h-1 ${accent.bg}`}></div>
-
-                {/* Content */}
-                <div className="space-y-4">
-                  {/* Header with Icon and Badge */}
-                  <div className="flex items-start justify-between">
-                    <IconTile icon={HiOutlineAcademicCap} accent={accent} size="md" />
-                    <Badge tone="success" icon={FaCheckCircle}>Verified</Badge>
-                  </div>
-
-                  {/* Title */}
-                  <div>
-                    <h3 className="text-lg font-bold text-foreground leading-tight mb-3 min-h-12 line-clamp-2">
-                      {cert.title}
-                    </h3>
-                    <div className={`h-0.5 w-16 ${accent.bg} rounded-full group-hover:w-24 transition-all duration-300`}></div>
-                  </div>
-
-                  {/* Organization & Year */}
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2">
-                      <FaAward className="w-4 h-4 text-primary" />
-                      <span className="text-sm font-semibold text-foreground">
-                        {cert.organization}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-4 h-4 flex items-center justify-center">
-                        <div className="w-2 h-2 rounded-full bg-muted-foreground"></div>
-                      </div>
-                      <span className="text-sm text-muted-foreground">
-                        Issued in {cert.year}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* View Button */}
-                  <button
-                    onClick={() => setSelectedImage({ image: cert.image, title: cert.title })}
-                    className={`w-full px-5 py-3 border ${accent.border} ${accent.bgSoft} ${accent.text} font-semibold rounded-lg transition-colors duration-150 ${accent.hoverBgSolid}`}
-                  >
-                    <span className="flex items-center justify-center gap-2">
-                      <FaCertificate className="w-4 h-4" />
-                      <span>View Certificate</span>
-                      <FaExternalLinkAlt className="w-3.5 h-3.5" />
-                    </span>
-                  </button>
+                <div className="flex items-start justify-between gap-3">
+                  <IconTile icon={HiOutlineAcademicCap} accent={accent} size="md" />
+                  <Badge tone="success" icon={FaCheckCircle}>Verified</Badge>
                 </div>
+
+                <h4 className="text-lg font-bold text-foreground leading-tight min-h-12 line-clamp-2">
+                  {cert.title}
+                </h4>
+
+                <div className="space-y-1.5 text-sm">
+                  <div className="flex items-center gap-2 font-semibold text-foreground">
+                    <FaAward className="w-3.5 h-3.5 text-primary shrink-0" />
+                    <span>{cert.organization}</span>
+                  </div>
+                  <p className="font-mono text-xs uppercase tracking-wider text-muted-foreground">
+                    Issued in {cert.year}
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedImage({ image: cert.image, title: cert.title })}
+                  className="btn-secondary mt-auto w-full py-2.5 text-xs rounded-md"
+                >
+                  <FaCertificate className="w-3.5 h-3.5" />
+                  <span>View Certificate</span>
+                  <FaExternalLinkAlt className="w-3 h-3" />
+                </button>
               </div>
             );
           })}

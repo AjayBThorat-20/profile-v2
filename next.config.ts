@@ -2,6 +2,7 @@ import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
@@ -10,8 +11,8 @@ const nextConfig: NextConfig = {
         pathname: '/**',
       },
     ],
-    formats: ['image/webp', 'image/avif'],
-    qualities: [75, 85], // Add this line to fix the warning
+    formats: ['image/webp'],
+    qualities: [75, 85],
   },
   // Enable strict mode for better SEO
   reactStrictMode: true,

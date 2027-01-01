@@ -143,7 +143,7 @@ function Legend() {
     <div className="flex items-center gap-1.5 text-xs text-muted-foreground" aria-hidden="true">
       <span>Less</span>
       {([0, 1, 2, 3, 4] as ContributionLevel[]).map((level) => (
-        <span key={level} className={`h-[11px] w-[11px] rounded-[3px] ${LEVEL_CLASS[level]}`} />
+        <span key={level} className={`h-2.75 w-2.75 rounded-[3px] ${LEVEL_CLASS[level]}`} />
       ))}
       <span>More</span>
     </div>
@@ -209,7 +209,7 @@ export default function GithubContributions() {
             ) : (
               <div
                 aria-hidden="true"
-                className="h-[132px] md:h-[150px] rounded-lg bg-muted/60"
+                className="h-33 md:h-37.5 rounded-lg bg-muted/60"
               />
             ))}
 

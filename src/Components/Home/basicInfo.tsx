@@ -17,7 +17,7 @@ import { getProductionPlatformsCount, getYearsOfExperienceLabel } from "@/lib/ex
 export default function BasicInfo() {
   const metrics = [
     { value: String(getProductionPlatformsCount()), label: "Production Platforms" },
-    { value: "500+", label: "Packages Tracked" },
+    { value: "30", label: "DevCompass CLI Commands" },
     { value: getYearsOfExperienceLabel(), label: "Years Experience" },
   ];
 

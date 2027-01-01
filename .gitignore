@@ -45,6 +45,11 @@ next-env.d.ts
 AGENTS.md
 CLAUDE.md
 
+# AI agent skills & local archives
+.agents/
+skills-lock.json
+profile.zip
+
 # DevCompass outputs
 .devcompass/
 .devcompass-backups/

@@ -89,8 +89,8 @@ export type RealSyncProjectData = {
     // },
     {
       id: 1,
-      description: "Maintaining DevCompass, my open-source dependency-health CLI",
-      hiddenDisc: "Hardened the remaining shell-exec call sites to execFile with argv arrays, added CodeQL and OpenSSF Scorecard scanning plus a release version-guard to CI, and shipped a migrate-syntax codemod engine with a one-command undo for auto-fix sessions — now on v4.1.8 with 50 published releases",
+      description: "Maintaining DevCompass v7.0.0 — 30-command supply-chain CLI, MCP server & Next.js docs site",
+      hiddenDisc: "Shipped v7.0.0 across 64 tagged releases with zero-config `scan`/`discover`/`doctor`/`setup`, local GitHub Advisory DB sync (`cve sync`), Python/Go/Rust/Java polyglot scanning, container Dockerfile/OCI/`.tar.gz`/Alpine/DPKG/`rpmdb.sqlite` auditing, `oxc-parser` AST JS/TS + Python/Go CVE reachability, 9-tool hardened stdio MCP server, pre-install `check`/`protect` with Sigstore TUF/Rekor DSSE provenance, org `policy` floors, `monitor` drift webhooks, `team` posture server, SHA-256/Ed25519 `release` evidence replay, 537 passing unit tests (88.45% line coverage, 85% CI gate), 297 JS / 10 JSON lint checks, and its 17-route Next.js 16 documentation site at devcompass.ajaythorat.com",
     },
     // {
     //   id: 3,

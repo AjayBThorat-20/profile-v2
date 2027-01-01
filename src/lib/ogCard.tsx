@@ -22,11 +22,12 @@ const [fraunces, soraRegular, soraSemiBold, portrait] = await Promise.all([
 ]);
 const portraitSrc = `data:image/jpeg;base64,${portrait}`;
 
-// Dark-theme tokens from globals.css, as hex: next/og can't read CSS vars.
-const INK = "#111111";
-const PAPER = "#f5f5f5";
-const MUTED = "#a3a3a3";
-const RULE = "#2e2e2e";
+// Clean Deep Slate & Cobalt Blue palette tokens as hex (next/og can't read CSS vars).
+const INK = "#0F172A";
+const PAPER = "#F8FAFC";
+const MUTED = "#94A3B8";
+const ACCENT = "#3B82F6";
+const RULE = "#1E293B";
 
 export function renderOgCard({
   eyebrow,
@@ -78,7 +79,7 @@ export function renderOgCard({
                 color: MUTED,
               }}
             >
-              <div style={{ width: 40, height: 2, background: PAPER, marginRight: 16 }} />
+              <div style={{ width: 40, height: 2, background: ACCENT, marginRight: 16 }} />
               {eyebrow}
             </div>
             <div
@@ -118,7 +119,7 @@ export function renderOgCard({
 
         {/* The portrait with its offset solid frame, as in the hero. */}
         <div style={{ display: "flex", position: "relative", width: 396, height: 466, alignSelf: "center" }}>
-          <div style={{ position: "absolute", left: 16, top: 16, width: 380, height: 450, background: PAPER }} />
+          <div style={{ position: "absolute", left: 16, top: 16, width: 380, height: 450, background: ACCENT }} />
           {/* eslint-disable-next-line @next/next/no-img-element -- next/og renders plain <img>; next/image doesn't apply here */}
           <img
             src={portraitSrc}

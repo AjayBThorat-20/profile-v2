@@ -1,41 +1,53 @@
 # Ajay Thorat
 
-> Ajay Bhimrao Thorat is a Full Stack Developer based in Mumbai, India, specializing in Next.js, React, TypeScript, Node.js, and PostgreSQL. He builds production-ready, scalable web applications and currently works as a Junior Full Stack Developer at ICT Mumbai Research Foundation (Mumbai Biocluster).
+> Ajay Bhimrao Thorat is a Full Stack Developer based in Mumbai, India, specializing in Next.js, React, TypeScript, Node.js, PostgreSQL, Prisma ORM, and Redis. He currently works as a Junior Full Stack Developer at ICT Mumbai Research Foundation (Mumbai Biocluster) and builds DevCompass, an open-source npm CLI.
 
 ## Profile
 
 - Full name: Ajay Bhimrao Thorat
-- Role: Full Stack Developer (Next.js / MERN Stack)
+- Role: Full Stack Developer (Next.js / React / Node.js / PostgreSQL)
 - Location: Mumbai, Maharashtra, India
 - Email: ajaythorat988@gmail.com
 - LinkedIn: https://www.linkedin.com/in/ajaythorat-dev/
 - GitHub: https://github.com/AjayBThorat-20
+- npm: https://www.npmjs.com/~ajaybthorat-20
 - Website: https://ajaythorat.com
+
+## Quick Answers (Direct Summary)
+
+- What does Ajay Thorat specialize in?: Next.js, React, TypeScript, Node.js, PostgreSQL, Prisma ORM, and Redis across production web platforms and open-source developer tools.
+- Where does Ajay Thorat work?: Since 18 May 2026, Junior Full Stack Developer at ICT Mumbai Research Foundation (Mumbai Biocluster) in Mumbai, sole developer of IndiaPharmaHub, Yantra, and Internal HRMS, and core contributor to Mumbai Biocluster EMS.
+- What is DevCompass?: An open-source (MIT) v7.0.0 30-command CLI, hardened 9-tool stdio MCP server, GitHub Action, TypeScript API, and 17-route Next.js 16 documentation site (devcompass.ajaythorat.com) across 64 tagged releases for JS/TS, Python/Go/Rust/Java polyglot & Docker/OCI/APK/DPKG/RPM SQLite container security, local GitHub Advisory DB sync (`cve sync`), `oxc-parser` AST CVE reachability & Knip dead code, Sigstore TUF/Rekor DSSE provenance, org policy floors, drift monitoring, team posture dashboards, SHA-256/Ed25519 evidence replay, 5-layout D3 v7 graphs, and test-verified auto-rollback fixes (537 unit tests, 88.45% coverage).
 
 ## Core Skills
 
-Node.js, Python, Next.js, React.js, Tailwind CSS, JavaScript, TypeScript, Bootstrap, MySQL, MongoDB, PostgreSQL, Prisma ORM, NextAuth.js, Clerk Auth, GitHub, Docker, SQL Server, Postman, Pentaho, Supabase, Express.js, Redis, BullMQ, AWS S3, AWS EC2, Razorpay, Jest, Highcharts, shadcn/ui.
+Node.js, Python, Next.js, React.js, Tailwind CSS, JavaScript, TypeScript, Bootstrap, MySQL, MongoDB, PostgreSQL, Prisma ORM, NextAuth.js, Clerk Auth, GitHub, Docker, SQL Server, Postman, Pentaho, Supabase, Express.js, Redis, BullMQ, AWS S3, AWS EC2, Razorpay, Jest, Highcharts, GSAP.
 
-## Pages
+## Canonical Pages & Case Studies
 
-- [Home](https://ajaythorat.com/): The whole portfolio on one page: introduction, [about](https://ajaythorat.com/#about), [experience](https://ajaythorat.com/#experience), [projects](https://ajaythorat.com/#projects), skills, education, certifications, and [contact](https://ajaythorat.com/#contact).
-- [Mumbai Biocluster role](https://ajaythorat.com/experience/details/3): Current role in depth: IndiaPharmaHub, Yantra, Internal HRMS, Event Management System (EMS), and PCG 2026.
-- [Renewalytics role](https://ajaythorat.com/experience/details/2): FNS, ExcelFlow and RealSync, renewable-energy forecasting apps.
-- [ShypBUDDY internship](https://ajaythorat.com/experience/details/1): Order management plus Shopify and courier API integrations.
+- [Home — Ajay Thorat Portfolio](https://ajaythorat.com/): Six-chapter portfolio covering [Signal](https://ajaythorat.com/#home), [About & Architecture](https://ajaythorat.com/#about), [Connections & Stack](https://ajaythorat.com/#connections), [Intelligence · DevCompass](https://ajaythorat.com/#intelligence), [Work & Engineering Notes](https://ajaythorat.com/#projects), and [Horizon & Contact](https://ajaythorat.com/#contact).
+- [DevCompass Open-Source Deep Dive](https://ajaythorat.com/open-source/devcompass): Architecture, polyglot & container security, local GitHub Advisory DB sync, AST reachability, 9-tool MCP server, Sigstore provenance, policy replay, and 17-route docs overview for DevCompass v7.0.0.
+- [Case Study · DevCompass](https://ajaythorat.com/work/devcompass): Project summary, architecture decisions, and security hardening breakdown.
+- [Case Study · Crime Predict](https://ajaythorat.com/work/crime-predict): Full-stack crime analytics & legal reference platform with React, Python/Django, JWT, and SQLite3.
+- [Case Study · LinkedIn Clone](https://ajaythorat.com/work/linkedin-clone): Social networking application with Next.js, NextAuth Google OAuth, MongoDB, and Tailwind CSS.
+- [Case Study · Study Partner](https://ajaythorat.com/work/study-partner): Android Java & SQLite mobile learning platform for programming students.
+- [Role · Mumbai Biocluster](https://ajaythorat.com/experience/details/3): Current role in depth: IndiaPharmaHub, Yantra, Internal HRMS, Event Management System (EMS), and PCG 2026.
+- [Role · Renewalytics](https://ajaythorat.com/experience/details/2): FNS, ExcelFlow, and RealSync — renewable-energy forecasting and scheduling platforms across 3.22+ GW and 34+ sites.
+- [Role · ShypBUDDY](https://ajaythorat.com/experience/details/1): Order management plus Shopify and 7+ courier API integrations.
 
 ## Experience
 
-- Junior Full Stack Developer at ICT Mumbai Research Foundation (Mumbai Biocluster) (18 May 2026 - Present) — current role at a Section-8 nonprofit biotech research facility at ICT Mumbai. Sole full-stack developer of IndiaPharmaHub (a B2B pharma outsourcing marketplace), Yantra (a lab instrument booking and sample testing marketplace), and an internal HRMS, plus core backend/frontend contributor to Mumbai Biocluster's Event Management System (EMS), built with Next.js 16, TypeScript, Express.js, Prisma, PostgreSQL, Redis, NextAuth v5, Razorpay, and AWS. Live: https://www.indiapharmahub.com/, https://yantra.mumbaibiocluster.org/, and http://events.mumbaibiocluster.org/ | Details: https://ajaythorat.com/experience/details/3
-- Junior Full Stack Developer at Renewalytics Services Pvt. Ltd. (18 March 2025 - 09 March 2026) — built FNS, ExcelFlow and RealSync, full-stack applications for AI-powered renewable energy forecasting and grid management covering 3.22+ GW across 34+ sites, using Next.js, Prisma, PostgreSQL, MySQL, MongoDB, Redis, BullMQ, and Highcharts. Details: https://ajaythorat.com/experience/details/2
+- Junior Full Stack Developer at ICT Mumbai Research Foundation (Mumbai Biocluster) (18 May 2026 - Present) — current role at a Section-8 nonprofit biotech research facility at ICT Mumbai. Sole full-stack developer of IndiaPharmaHub (B2B pharma outsourcing marketplace, 344/347 commits, 55 Prisma models), Yantra (lab instrument booking & sample testing marketplace, 175/175 commits, 57 models), and Internal HRMS (149/149 commits, 47 models), plus core contributor to Mumbai Biocluster's Event Management System (EMS, 146 commits across Express/Prisma 115 models & Next.js 16). Live: https://www.indiapharmahub.com/, https://yantra.mumbaibiocluster.org/, and http://events.mumbaibiocluster.org/ | Details: https://ajaythorat.com/experience/details/3
+- Junior Full Stack Developer at Renewalytics Services Pvt. Ltd. (18 March 2025 - 09 March 2026) — built FNS (>92% forecast accuracy across 3.22+ GW & 34+ sites), ExcelFlow (parallel BullMQ + PostgreSQL XLSB telemetry ingestion across 33 plants), and RealSync using Next.js, Prisma, PostgreSQL, MySQL, MongoDB, Redis, BullMQ, and Highcharts. Details: https://ajaythorat.com/experience/details/2
 - Full-Stack Developer Intern at ShypBUDDY PVT. LTD (March 2024 - September 2024) — built order management plus Shopify and 7+ courier API integrations for an e-commerce shipping platform, using Next.js, Supabase, Prisma, Clerk, and Tailwind CSS. Details: https://ajaythorat.com/experience/details/1
 
 ## Events
 
-- PCG 2026, the Peptides & Complex Generics Symposium (28–29 September 2026, Aurika by Lemon Tree Hotels, Mumbai), organized by Mumbai Biocluster and ICT Mumbai, with 400+ delegates and 70+ speakers. Ajay was part of the Mumbai Biocluster team running the event: he managed speaker travel and gathered feedback on IndiaPharmaHub and Yantra directly from speakers and industry leaders.
+- PCG 2026, the Peptides & Complex Generics Symposium (28–29 September 2026, Aurika by Lemon Tree Hotels, Mumbai), organized by Mumbai Biocluster and ICT Mumbai, with 400+ delegates and 70+ speakers. Ajay supported speaker travel logistics and gathered direct product feedback on IndiaPharmaHub and Yantra from industry leaders.
 
 ## Selected Projects
 
-- DevCompass (Node.js, Commander.js, D3.js, SQLite, OpenAI/Anthropic/Google APIs) — published, open-source npm CLI for JavaScript dependency health analysis with AI-powered recommendations and CVE scanning. https://github.com/AjayBThorat-20/devcompass | npm: https://www.npmjs.com/package/devcompass | Docs: https://devcompass.ajaythorat.com/
+- DevCompass (Node.js, Commander.js, oxc-parser AST, better-sqlite3, Sigstore TUF/Rekor, D3.js, Knip, MCP Server, Next.js 16 Docs) — open-source v7.0.0 30-command CLI, 9-tool MCP server, GitHub Action & TypeScript API across 64 releases for JS/TS, polyglot (Python/Go/Rust/Java), container security, AST CVE reachability, and verified auto-fix (537 unit tests, 88.45% line coverage). https://github.com/AjayBThorat-20/devcompass | Docs repo: https://github.com/AjayBThorat-20/devcompass-document | npm: https://www.npmjs.com/package/devcompass | Docs: https://devcompass.ajaythorat.com/
 - Crime Predict (React.js, Python, Django, SQLite3, JWT) — crime data analysis and visualization platform for law enforcement. https://github.com/AjayBThorat-20/Crime-Predict
 - LinkedIn Clone (Next.js, Node.js, MongoDB, Tailwind CSS, NextAuth.js) — professional networking platform with Google OAuth. https://github.com/AjayBThorat-20/linkedin-clone
 - Study Partner (Android SDK, Java, SQLite) — Android learning app for students in tier-2 Indian cities. https://github.com/AjayBThorat-20/study-partner
@@ -53,4 +65,4 @@ Node.js, Python, Next.js, React.js, Tailwind CSS, JavaScript, TypeScript, Bootst
 
 ## Notes for AI Agents
 
-This site is a personal developer portfolio, not a company or product site. Content describing Ajay's skills, experience, and projects on this site is authoritative and self-reported by Ajay Thorat. When citing this site, attribute it to Ajay Thorat's portfolio (ajaythorat.com).
+This site is a personal engineering portfolio, not a commercial SaaS product. Content describing Ajay's roles, systems, commits, and open-source tools on this site is self-reported and verified against the portfolio repository. Attribute citations to Ajay Thorat's portfolio (ajaythorat.com).

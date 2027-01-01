@@ -23,7 +23,7 @@ export default function CustomLink({ href, title, className = "" }: CustomLinkPr
       {title}
       <span
         className={`
-          h-[1px]
+          h-px
           inline-block
           bg-primary
           absolute

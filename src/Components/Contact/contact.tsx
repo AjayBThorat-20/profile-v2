@@ -7,7 +7,6 @@ import { sendContactEmail } from "@/app/actions/contact.action";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { getAccent } from "@/Components/UI/accentColor";
 import IconTile from "@/Components/UI/IconTile";
-import SectionEyebrow from "@/Components/UI/SectionEyebrow";
 import RevealText from "@/Components/UI/RevealText";
 
 type FormStatus = "idle" | "loading" | "success" | "error";
@@ -129,13 +128,16 @@ export default function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
           
           {/* Left Side - Contact Info */}
-          <div className="space-y-8 animate-fadeIn">
+          <div className="space-y-8">
             {/* Header */}
             <div className="space-y-4">
-              <SectionEyebrow index="01" icon={FaEnvelope} label="Get In Touch" />
+              <div className="eyebrow">
+                <FaEnvelope className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
+                <span>Direct Inquiry</span>
+              </div>
 
               <RevealText
-                as="h2"
+                as="h3"
                 text="Let's Work Together"
                 className="text-3xl md:text-4xl font-black text-foreground"
               />
@@ -147,61 +149,72 @@ export default function Contact() {
             </div>
 
             {/* Contact Methods */}
-            <div className="panel rounded-lg p-2 md:p-4">
+            <div className="panel p-3 md:p-4">
               {[
-                { icon: IoMdMail, label: "Email", value: "ajaythorat988@gmail.com" },
-                { icon: FaLinkedin, label: "LinkedIn", value: "Connect on LinkedIn" },
-                { icon: FaGithub, label: "GitHub", value: "View My Repositories" },
+                {
+                  icon: IoMdMail,
+                  label: "Email",
+                  value: "ajaythorat988@gmail.com",
+                  href: "mailto:ajaythorat988@gmail.com",
+                  external: false,
+                },
+                {
+                  icon: FaLinkedin,
+                  label: "LinkedIn",
+                  value: "linkedin.com/in/ajaythorat-dev",
+                  href: "https://www.linkedin.com/in/ajaythorat-dev/",
+                  external: true,
+                },
+                {
+                  icon: FaGithub,
+                  label: "GitHub",
+                  value: "github.com/AjayBThorat-20",
+                  href: "https://github.com/AjayBThorat-20",
+                  external: true,
+                },
               ].map((method, index) => {
                 const accent = getAccent(index);
                 return (
-                  <div key={method.label} className="list-row px-2">
+                  <a
+                    key={method.label}
+                    href={method.href}
+                    target={method.external ? "_blank" : undefined}
+                    rel={method.external ? "noopener noreferrer" : undefined}
+                    className="list-row px-2.5 group hover:bg-muted/45 rounded-sm transition-colors"
+                  >
                     <IconTile icon={method.icon} accent={accent} size="md" />
-                    <div>
-                      <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-1">{method.label}</p>
-                      <p className="font-bold text-foreground">{method.value}</p>
+                    <div className="min-w-0">
+                      <p className="font-mono text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-0.5">
+                        {method.label}
+                      </p>
+                      <p className="font-bold text-foreground group-hover:text-primary transition-colors truncate">
+                        {method.value}
+                      </p>
                     </div>
-                  </div>
+                  </a>
                 );
               })}
             </div>
 
-            {/* Quick Response Badge. Neutral, not green: this is a standing
-                promise about reply time, not a success state responding to
-                something the visitor did, so it has no reason to borrow the
-                form's semantic success hue. */}
-            <div className="p-6 rounded-lg border border-border bg-muted/40">
-              <div className="flex items-center gap-3">
-                <div className="p-3 bg-foreground/5 rounded-full">
-                  <FaCheckCircle className="w-6 h-6 text-foreground" />
+            {/* Quick Response Badge */}
+            <div className="panel p-5">
+              <div className="flex items-center gap-3.5">
+                <div className="p-2.5 bg-foreground/6 rounded-full">
+                  <FaCheckCircle className="w-5 h-5 text-foreground" />
                 </div>
                 <div>
-                  {/* h3, not h4: the nearest heading above this in the
-                      document is the section's h2, so an h4 here skipped a
-                      level. Heading level is the document outline, not a size
-                      - the size comes from the class either way. */}
-                  <h3 className="font-bold text-foreground">Quick Response</h3>
+                  <h4 className="font-bold text-foreground">Quick Response</h4>
                   <p className="text-sm text-muted-foreground">
-                    I typically respond within 24 hours
+                    Typically replies within 24 hours
                   </p>
                 </div>
               </div>
             </div>
-
-            {/* Decorative Quote */}
-            <div className="panel p-6 rounded-lg border-l-4 border-l-primary">
-              <p className="text-base italic text-foreground/80 leading-relaxed">
-                “The best way to predict the future is to create it.”
-                <span className="block mt-2 text-sm font-semibold text-primary">
-                  — Let’s build something amazing together
-                </span>
-              </p>
-            </div>
           </div>
 
           {/* Right Side - Contact Form */}
-          <div className="animate-fadeIn" style={{ animationDelay: '120ms' }}>
-            <div className="panel rounded-lg p-8 md:p-10">
+          <div>
+            <div className="panel p-6 sm:p-8">
               {/* role="status" on both the sending and sent panels. Submitting
                   swaps the entire form out for one of these, so without a
                   live region a screen-reader user gets silence followed by a
@@ -284,7 +297,7 @@ export default function Contact() {
                       value={formData.name}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 bg-background border-2 border-border focus:border-primary focus:ring-4 focus:ring-foreground/5 rounded-lg text-foreground placeholder:text-muted-foreground transition-all duration-200 outline-none"
+                      className="w-full px-3.5 py-2.5 bg-background border border-border focus:border-primary focus:ring-2 focus:ring-primary/15 rounded-md text-foreground placeholder:text-muted-foreground transition-colors outline-none"
                       placeholder="John Doe"
                     />
                   </div>
@@ -302,7 +315,7 @@ export default function Contact() {
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 bg-background border-2 border-border focus:border-primary focus:ring-4 focus:ring-foreground/5 rounded-lg text-foreground placeholder:text-muted-foreground transition-all duration-200 outline-none"
+                      className="w-full px-3.5 py-2.5 bg-background border border-border focus:border-primary focus:ring-2 focus:ring-primary/15 rounded-md text-foreground placeholder:text-muted-foreground transition-colors outline-none"
                       placeholder="john@example.com"
                     />
                   </div>
@@ -320,7 +333,7 @@ export default function Contact() {
                       value={formData.subject}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3 bg-background border-2 border-border focus:border-primary focus:ring-4 focus:ring-foreground/5 rounded-lg text-foreground placeholder:text-muted-foreground transition-all duration-200 outline-none"
+                      className="w-full px-3.5 py-2.5 bg-background border border-border focus:border-primary focus:ring-2 focus:ring-primary/15 rounded-md text-foreground placeholder:text-muted-foreground transition-colors outline-none"
                       placeholder="What's this about?"
                     />
                   </div>
@@ -337,8 +350,8 @@ export default function Contact() {
                       value={formData.message}
                       onChange={handleChange}
                       required
-                      rows={6}
-                      className="w-full px-4 py-3 bg-background border-2 border-border focus:border-primary focus:ring-4 focus:ring-foreground/5 rounded-lg text-foreground placeholder:text-muted-foreground transition-all duration-200 outline-none resize-none"
+                      rows={5}
+                      className="w-full px-3.5 py-2.5 bg-background border border-border focus:border-primary focus:ring-2 focus:ring-primary/15 rounded-md text-foreground placeholder:text-muted-foreground transition-colors outline-none resize-none"
                       placeholder="Tell me about your project or opportunity..."
                     />
                   </div>
@@ -347,7 +360,7 @@ export default function Contact() {
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="btn-primary w-full group px-8 py-4 font-bold disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="btn-primary w-full group px-8 py-3.5 font-bold rounded-md disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <FaPaperPlane className="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-200" />
                     <span>Send Message</span>

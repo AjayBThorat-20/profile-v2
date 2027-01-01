@@ -8,12 +8,9 @@ import { FaGraduationCap, FaUniversity } from "react-icons/fa";
 import { HiAcademicCap } from "react-icons/hi";
 import { getAccent } from "@/Components/UI/accentColor";
 import IconTile from "@/Components/UI/IconTile";
-import SectionEyebrow from "@/Components/UI/SectionEyebrow";
 import { TimelineRail, TimelineItem } from "@/Components/UI/Timeline";
 
 export default function Education() {
-
-  // Helper function to parse college string
   const parseCollege = (college: string) => {
     const parts = college.split("|").map(s => s.trim());
     return {
@@ -24,36 +21,38 @@ export default function Education() {
   };
 
   return (
-    <div id="education" data-reveal className="container-custom section scroll-mt-36">
-      <div className="max-w-4xl mx-auto space-y-12">
-        {/* Header Section */}
-        <div className="text-center space-y-4 animate-fadeIn">
-          <div className="flex justify-center">
-            <SectionEyebrow index="04" icon={HiAcademicCap} label="Academic Journey" />
+    <div id="education" data-reveal className="container-custom py-10 md:py-14 scroll-mt-36">
+      <div className="max-w-7xl mx-auto space-y-8">
+        <div className="space-y-2 border-l-2 border-secondary/55 pl-4 py-1 max-w-2xl">
+          <div className="eyebrow">
+            <HiAcademicCap className="w-3.5 h-3.5 text-secondary" aria-hidden="true" />
+            <span>Academic Foundation</span>
           </div>
-          <p className="text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Educational background building a strong foundation in computer science and technology.
+          <h3 className="text-2xl md:text-3xl font-black text-foreground">
+            Degrees &amp; Education
+          </h3>
+          <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+            Formal computer science training anchored at the University of Mumbai.
           </p>
         </div>
 
-        {/* Timeline */}
         <TimelineRail>
           {educationData.map((edu, index) => {
             const accent = getAccent(index);
             const collegeInfo = parseCollege(edu.college);
 
             return (
-              <div key={edu.id} className="animate-fadeIn" style={{ animationDelay: `${index * 60}ms` }}>
+              <div key={edu.id}>
                 <TimelineItem icon={FaGraduationCap} accent={accent} meta={edu.passingYear}>
-                  <div className={`spotlight entry-card ${accent.border} p-5 md:p-6`}>
-                    <h3 className="text-lg md:text-xl font-bold text-foreground leading-tight mb-4">
+                  <div className="entry-card p-5 md:p-6 space-y-3">
+                    <h4 className="text-lg md:text-xl font-bold text-foreground leading-tight">
                       {edu.course}
-                    </h3>
+                    </h4>
 
-                    <div className="flex items-start gap-3 bg-muted/50 rounded-lg p-4">
+                    <div className="flex items-start gap-3 pt-1">
                       <IconTile icon={HiAcademicCap} accent={accent} size="sm" />
                       <div className="min-w-0">
-                        <p className="font-bold text-foreground text-sm md:text-base leading-tight">
+                        <p className="font-semibold text-foreground text-sm md:text-base leading-tight">
                           {collegeInfo.institution}
                         </p>
                         {collegeInfo.board && (
@@ -63,9 +62,9 @@ export default function Education() {
                     </div>
 
                     {collegeInfo.location && (
-                      <div className="flex items-center gap-2 mt-3 text-sm text-muted-foreground">
-                        <FaUniversity className="w-4 h-4 shrink-0" />
-                        {collegeInfo.location}
+                      <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-muted-foreground pt-1">
+                        <FaUniversity className="w-3.5 h-3.5 shrink-0" />
+                        <span>{collegeInfo.location}</span>
                       </div>
                     )}
                   </div>

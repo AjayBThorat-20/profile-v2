@@ -16,6 +16,7 @@ const config = [
     ignores: [
       ".next/**",
       "node_modules/**",
+      ".agents/**",
       ".devcompass/**",
       ".devcompass-backups/**",
       "next-env.d.ts",
