@@ -38,9 +38,9 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.3.6",
-    "jest": "^30.4.2",
-    "jest-environment-jsdom": "^30.4.1",
+    "eslint-config-next": "^16.5.3",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
     "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
     "typescript": "^6"
